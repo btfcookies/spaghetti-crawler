@@ -36,7 +36,7 @@ def search_images(query):
     return results.get("images_results", [])
 
 HEADERS = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/124.0 Safari/537.36"}
-TOTAL_TIMEOUT = 20  # seconds for one whole download
+TOTAL_TIMEOUT = 20  
 MAX_BYTES = 15 * 1024 * 1024
 
 
