@@ -25,8 +25,6 @@ API_KEY = os.environ.get("SERPAPI_KEY")
 if not API_KEY:
     raise SystemExit("Could not find SERPAPI_KEY")
 
-os. makedirs("images", exist_ok=True)
-
 def search_images(query):
     params = {
         "engine": "google_images",
@@ -71,19 +69,23 @@ def download_image(url, filename):
         print(f"Skipped ({e}): {url}")
 
 
-results = search_images("3D printer spaghetti")
+while True:
+    print("\nBeginning search...")
 
-for result in results:
-    url = result.get("original")
+    results = search_images("3D Printer spaghetti")
 
-    if not url:
-        continue
+    for result in results:
+        url = result.get("original")
 
-    filename = hashlib.md5(url.encode()).hexdigest() + ".jpg"
-    filepath = os.path.join("images", filename)
+        if not url:
+            continue
 
-    if os.path.exists(filepath):
-        continue
+        filename = hashlib.md5(url.encode()).hexdigest() + ".jpg"
+        filepath = os.path.join("images", filename)
 
-    download_image(url, filepath)
-    time.sleep(0.5)
+        if os.path.exists(filepath):
+            continue
+
+        download_image(url, filepath)
+
+    time.sleep(4)
