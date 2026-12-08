@@ -8,7 +8,6 @@ import hashlib
 
 
 def load_env(path=".env"):
-    """Load KEY=VALUE lines from a .env file without overriding real env vars."""
     if not os.path.exists(path):
         return
     with open(path) as file:
@@ -23,7 +22,7 @@ def load_env(path=".env"):
 load_env()
 API_KEY = os.environ.get("SERPAPI_KEY")
 if not API_KEY:
-    raise SystemExit("SERPAPI_KEY is not set. Add it to .env (see .env.example) or export it.")
+    raise SystemExit("Could not find SERPAPI_KEY")
 
 os. makedirs("images", exist_ok=True)
 
