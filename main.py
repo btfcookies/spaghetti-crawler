@@ -35,6 +35,8 @@ def download_image(url, filename):
         print(f"Error: {e}")
 
 
+results = search_images("3D printer spaghetti")
+
 for result in results:
     url = result.get("original")
 
@@ -42,3 +44,9 @@ for result in results:
         continue
 
     filename = hashlib.md5(url.encode()).hexdigest() + ".jpg"
+    filepath = os.path.join("images", filename)
+
+    if os.path.exists(filepath):
+        continue
+
+    download_image(url, filepath)
