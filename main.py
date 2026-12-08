@@ -5,7 +5,25 @@ from serpapi import GoogleSearch
 import os
 import hashlib
 
-API_KEY="90a433e7b68a9a6163ff5ca2d0e72973e92e3e168cf8559233c42c1a6b743906"
+
+
+def load_env(path=".env"):
+    """Load KEY=VALUE lines from a .env file without overriding real env vars."""
+    if not os.path.exists(path):
+        return
+    with open(path) as file:
+        for line in file:
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            name, value = line.split("=", 1)
+            os.environ.setdefault(name.strip(), value.strip().strip("\"'"))
+
+
+load_env()
+API_KEY = os.environ.get("SERPAPI_KEY")
+if not API_KEY:
+    raise SystemExit("SERPAPI_KEY is not set. Add it to .env (see .env.example) or export it.")
 
 os. makedirs("images", exist_ok=True)
 

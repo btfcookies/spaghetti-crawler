@@ -1,2 +1,9 @@
 # graft's local graph cache — regenerable, not committed (run `graft build`).
 /graft/
+
+# Ignore downloaded images but keep the folder itself tracked via .gitkeep
+/images/*
+!/images/.gitkeep
+
+# Secrets
+.env
